@@ -1,0 +1,396 @@
+<html><head><base href="." target="_blank"/><title>Honda Civic - The Legend Continues</title>
+<style>
+:root {
+    --honda-red: #E82934;
+    --honda-dark: #1A1A1A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    overflow-x: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-background img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.hero-background img.active {
+    opacity: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(0,0,0,0.4);
+    padding: 2rem;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.features {
+    padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
+    background: white;
+    width: 100vw;
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    color: var(--honda-dark);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+}
+
+.feature-card {
+    text-align: center;
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.feature-card h3 {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.specs {
+    padding: 4rem 2rem;
+    background: var(--honda-dark);
+    color: white;
+}
+
+.specs-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-to-top {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--honda-red);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+}
+
+.scroll-to-top:hover {
+    transform: translateX(-50%) translateY(-5px);
+}
+
+.scroll-to-top img {
+    width: 30px;
+    height: 30px;
+    filter: invert(1);
+}
+
+.clock-container {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.7);
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    font-size: 1.2rem;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.time {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.date {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.period {
+    color: var(--honda-red);
+    font-weight: bold;
+}
+
+.cta-button {
+    background: var(--honda-red);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    margin-top: 2rem;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.cta-button:hover {
+    background: #c41e27;
+    transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="hero-background">
+        <img alt="Honda Civic front view at sunset, dramatic lighting" src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=2000" class="active">
+        <img alt="Honda Civic side profile in modern cityscape" src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=2000">
+        <img alt="Honda Civic interior dashboard view with ambient lighting" src="https://images.unsplash.com/photo-1605515298946-d062f2e9da53?auto=format&fit=crop&w=2000">
+    </div>
+    <div class="hero-content">
+        <h1>The All-New Honda Civic</h1>
+        <p>No Purchase Necessary
+
+It's free to enter! Just sign up, and you could be driving your dream car.</p>
+        <a href="https://www.aplfb8trk.com/36N13M9T/BB1NGDD/?source_id=facebook&sub1=mrinmoy" class="cta-button">Sing Up Test Drive</a>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Revolutionary Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <svg class="feature-icon" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <h3>Turbocharged Engine</h3>
+            <p>1.5L VTEC Turbo Engine delivering exceptional performance and efficiency</p>
+        </div>
+        <div class="feature-card">
+            <svg class="feature-icon" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+            <h3>Honda Sensing®</h3>
+            <p>Advanced safety and driver-assistive technologies</p>
+        </div>
+        <div class="feature-card">
+            <svg class="feature-icon" viewBox="0 0 24 24">
+                <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
+            </svg>
+            <h3>Smart Technology</h3>
+            <p>9-inch touchscreen with wireless Apple CarPlay® integration</p>
+        </div>
+    </div>
+</section>
+
+<section class="specs">
+    <div class="specs-content">
+        <h2>Technical Specifications</h2>
+        <div class="specs-grid">
+            <div>
+                <h3>Performance</h3>
+                <ul>
+                    <li>180 horsepower @ 6000 rpm</li>
+                    <li>177 lb-ft torque @ 1700-4500 rpm</li>
+                    <li>Continuously Variable Transmission (CVT)</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Fuel Economy</h3>
+                <ul>
+                    <li>City: 33 mpg*</li>
+                    <li>Highway: 42 mpg*</li>
+                    <li>Combined: 36 mpg*</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<button class="scroll-to-top">
+    <img src="/a/6943836d-425c-408b-a433-313790aa6c96" alt="Up arrow icon in white" width="30" height="30">
+</button>
+
+<div class="clock-container">
+    <div class="time">12:00:00</div>
+    <div class="date">january  1, 2025</div>
+    <div class="period">AM</div>
+</div>
+
+<script>
+document.querySelector('.cta-button').addEventListener('click', function() {
+    alert('Thank you for your interest! A Honda representative will contact you shortly.');
+});
+
+// Smooth scroll for navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+
+// Add intersection observer for animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+});
+
+document.querySelectorAll('.feature-card').forEach((card) => {
+    card.style.opacity = 0;
+    card.style.transform = 'translateY(20px)';
+    observer.observe(card);
+});
+
+// Add resize listener for responsive adjustments
+window.addEventListener('resize', () => {
+    document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+});
+
+// Initial call
+document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+
+// Background image rotation
+const backgroundImages = document.querySelectorAll('.hero-background img');
+let currentImageIndex = 0;
+
+function rotateBackgroundImages() {
+    backgroundImages[currentImageIndex].classList.remove('active');
+    currentImageIndex = (currentImageIndex + 1) % backgroundImages.length;
+    backgroundImages[currentImageIndex].classList.add('active');
+}
+
+setInterval(rotateBackgroundImages, 5000);
+
+// Preload images
+backgroundImages.forEach(img => {
+    const source = img.getAttribute('src');
+    new Image().src = source;
+});
+
+// Scroll to top button functionality
+const scrollButton = document.querySelector('.scroll-to-top');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+        scrollButton.classList.add('visible');
+    } else {
+        scrollButton.classList.remove('visible');
+    }
+});
+
+scrollButton.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+
+// Clock functionality
+function updateClock() {
+    const now = new Date();
+    const time = now.toLocaleTimeString();
+    const date = now.toLocaleDateString('en-US', { 
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+    });
+    
+    const hours = now.getHours();
+    const period = hours >= 12 ? 'PM' : 'AM';
+    
+    document.querySelector('.time').textContent = time;
+    document.querySelector('.date').textContent = date;
+    document.querySelector('.period').textContent = period;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+</script>
+
+</body></html>
